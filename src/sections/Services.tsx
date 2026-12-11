@@ -1,6 +1,7 @@
 import { House, Building2, DraftingCompass } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { SERVICES, PROCESS_STEPS } from '../data/services';
+import ArchDrawing from '../components/ui/ArchDrawing';
 import type { LucideIcon } from 'lucide-react';
 
 const SERVICE_ICONS: Record<string, LucideIcon> = {
@@ -25,15 +26,25 @@ export default function Services() {
 
           <div className="mt-6 md:mt-12 grid md:grid-cols-12 gap-5 md:gap-0">
 
-            {/* 왼쪽 타이틀 + 소개 문구 */}
+            {/* 왼쪽 타이틀 + 소개 문구 + SVG 인터랙션 */}
             <div className="md:col-span-4 reveal reveal-delay-1">
-              <h2 className="font-display font-light text-[1.75rem] md:text-4xl text-primary leading-tight tracking-tight break-keep">
-                당신의 공간을<br />함께 만듭니다.
-              </h2>
+
+              {/* 타이틀 행: 모바일에서 h2 왼쪽 + 소형 SVG 오른쪽 */}
+              <div className="flex items-start gap-4 md:block">
+                <h2 className="flex-1 min-w-0 font-display font-light text-[1.75rem] md:text-4xl text-primary leading-tight tracking-tight break-keep">
+                  당신의 공간을<br />함께 만듭니다.
+                </h2>
+                {/* 모바일 전용: 타이틀 옆 소형 도면 (치수선 숨김) */}
+                <ArchDrawing className="arch-sm shrink-0 w-[88px] mt-0.5 md:hidden" />
+              </div>
+
               <p className="mt-4 md:mt-5 text-sm text-secondary leading-[1.75] md:leading-[1.85] break-keep max-w-[18rem]">
                 일상의 공간부터 브랜드의 공간까지,<br />
                 목적과 라이프스타일에 맞는 공간을 설계합니다.
               </p>
+
+              {/* 데스크톱 전용: 소개 문구 아래 전체 도면 */}
+              <ArchDrawing className="hidden md:block mt-8 w-full max-w-[230px]" />
             </div>
 
             {/* 오른쪽 서비스 목록 */}
